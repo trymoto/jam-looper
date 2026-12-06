@@ -129,16 +129,7 @@ button.on{background:var(--on-bg);border-color:var(--accent);color:var(--accent)
 .bpips i{width:18px;height:18px;border-radius:50%;background:var(--pip)}
 .bpips i.down{width:22px;height:22px}
 .bpips i.on{background:var(--accent)}
-.secinfo{font-size:12px;font-weight:700;color:var(--solo);letter-spacing:.04em}
 .cued .big{color:var(--dim)}
-.loopbar{position:relative;height:18px;background:var(--panel2);border-radius:7px;overflow:hidden;margin-top:12px;cursor:pointer}
-.loopbar .t{position:absolute;top:0;bottom:0;width:1px;background:var(--tick);pointer-events:none}
-.loopbar .t span{position:absolute;left:4px;top:1px;font-size:10px;color:var(--dim)}
-.loopbar .sec{position:absolute;top:0;bottom:0;background:var(--sec);border-left:2px solid var(--solo);border-right:2px solid var(--solo);pointer-events:none;display:none}
-.loopbar .done{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 24%,transparent);pointer-events:none}
-.loopbar .head{position:absolute;top:0;bottom:0;width:3px;background:var(--accent);margin-left:-1px;pointer-events:none}
-.recording-on .loopbar .done{background:color-mix(in srgb,var(--rec) 28%,transparent)}
-.recording-on .loopbar .head{background:var(--rec)}
 
 /* chords */
 .phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -149,7 +140,6 @@ button.on{background:var(--on-bg);border-color:var(--accent);color:var(--accent)
 .pbody{margin-top:10px}
 .grid{display:grid;gap:6px}
 .cell{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 8px 10px;overflow:hidden;min-height:66px;cursor:pointer;transition:opacity .15s}
-.cell.out{opacity:.4}
 .cell .n{font-size:11px;color:var(--dim)}
 .cell input{background:transparent;border:0;color:var(--text);font-size:22px;font-weight:700;width:100%;padding:0;outline:none;cursor:text}
 .cell input:focus{color:var(--accent)}
@@ -162,23 +152,29 @@ button.on{background:var(--on-bg);border-color:var(--accent);color:var(--accent)
 .recording-on .cell.cur{border-color:var(--rec);background:var(--rec-bg)}
 .recording-on .cell .fill,.recording-on .cell .cp i.on{background:var(--rec)}
 
-/* tracks + section ruler */
+/* tracks + timeline */
 .track,.rulerrow{display:grid;grid-template-columns:136px 1fr 216px;gap:10px;align-items:center}
 .track{padding:7px 0;border-top:1px solid var(--line)}
-.rulerrow{padding-bottom:8px}
+#trackList .track:first-child{border-top:0}
+.rulerrow{margin-top:12px}
 .rulerrow .rl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;line-height:1.25}
+.rulerrow .rl span{text-transform:none;letter-spacing:0}
 .rulerrow .rr{display:flex;gap:6px;justify-content:flex-end}
-.rulerrow .rr button{padding:5px 9px;font-size:13px}
-#secBtn.on{background:var(--solo-bg);border-color:var(--solo);color:var(--solo)}
-.ruler{position:relative;height:30px;background:var(--panel2);border-radius:7px;cursor:crosshair;touch-action:none;user-select:none;overflow:hidden}
+.rulerrow .rr button{padding:5px 9px;font-size:13px;min-width:34px}
+.ruler{position:relative;height:30px;background:var(--panel2);border-radius:7px;cursor:pointer;touch-action:none;user-select:none;overflow:hidden}
 .ruler .t{position:absolute;top:0;bottom:0;border-left:1px solid var(--tick);pointer-events:none}
+.ruler .t.minor{top:auto;height:6px}
 .ruler .t span{position:absolute;left:4px;top:7px;font-size:11px;color:var(--dim)}
 .ruler .t:first-child{border-left:0}
-.rsel{position:absolute;top:0;bottom:0;background:var(--sec);border:2px solid var(--solo);border-radius:6px;pointer-events:none;display:none}
-.rsel.off{border-style:dashed;opacity:.55}
-.rsel i{position:absolute;top:3px;bottom:3px;width:6px;border-radius:3px;background:var(--solo)}
-.rsel i.a{left:-1px}.rsel i.b{right:-1px}
+.vbox{position:absolute;top:0;bottom:0;background:var(--sec);border:2px solid var(--solo);border-radius:6px;pointer-events:none}
+.vbox.full{background:transparent;opacity:.45}
+.vbox i{position:absolute;top:3px;bottom:3px;width:6px;border-radius:3px;background:var(--solo)}
+.vbox i.a{left:-1px}.vbox i.b{right:-1px}
 .rhead{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);pointer-events:none;margin-left:-1px}
+.recording-on .rhead{background:var(--rec)}
+.rulerrow.zrow{margin-top:6px}
+.zlane{height:22px;background:var(--panel2);border-radius:6px;overflow:hidden;cursor:pointer;touch-action:none}
+.zlane canvas{width:100%;height:100%;display:block}
 .rec{height:64px;border-radius:10px;display:flex;align-items:center;gap:9px;padding:4px 10px 4px 8px;cursor:pointer;user-select:none;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
 .rec:hover{border-color:var(--line2)}
 .rec .num{font-size:32px;font-weight:800;line-height:1;min-width:26px;text-align:center}
@@ -235,7 +231,7 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
 .how{color:var(--dim);font-size:12px;line-height:1.7;margin-top:12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--toast);color:var(--text);border:1px solid var(--line);box-shadow:0 6px 20px var(--shadow);padding:9px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:50}
 #toast.show{opacity:1}
-@media (max-width:720px){.big{font-size:32px}.track,.rulerrow{grid-template-columns:120px 1fr}.tctl,.rulerrow .rr{grid-column:1/-1;justify-content:flex-start}.sticky{position:static}}
+@media (max-width:720px){.big{font-size:32px}.track,.rulerrow{grid-template-columns:120px 1fr}.tctl,.rulerrow .rr{grid-column:1/-1;justify-content:flex-start}.sticky{position:static}.zrow .sp:last-child{display:none}}
 
 /* ---------- phones ---------- */
 @media (max-width:600px){
@@ -259,12 +255,12 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
   .row{gap:8px 12px}
   .field{font-size:10px}
   #metroVol{width:64px!important}
-  .loopbar{margin-top:10px}
   .grid{gap:4px}
   .cell{min-height:54px;padding:4px 6px 8px}
   .cell input{font-size:17px}
   .rulerrow{grid-template-columns:1fr auto;grid-template-areas:"ru ru" "rl rr";gap:8px}
   .rulerrow .ruler{grid-area:ru}.rulerrow .rl{grid-area:rl}.rulerrow .rr{grid-area:rr;grid-column:auto}
+  .rulerrow.zrow{grid-template-columns:1fr;grid-template-areas:none}.zrow .sp{display:none}
   .track{grid-template-columns:1fr auto;grid-template-areas:"rec ctl" "wave wave";gap:6px 8px;padding:8px 0}
   .track .rec{grid-area:rec;height:48px}
   .track .wave{grid-area:wave;height:58px}
@@ -312,14 +308,13 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
     <div class="panel">
       <div class="row">
         <button id="playBtn" class="play" title="Play / stop (Space)">▶ PLAY</button>
-        <button id="toStart" class="tostart" title="Go to bar 1, or the start of the looped section (Home)">|◀</button>
+        <button id="toStart" class="tostart" title="Go to bar 1 (Home)">|◀</button>
         <button id="perfBtn" class="perfrec" title="Record the performance: everything you hear plus your input (R)">⏺ REC</button>
         <button id="perfIn" title="Include your live input in the performance recording (I)">🎤</button>
         <div class="readout" id="readout">
           <div class="ro"><div class="lbl">Bar</div><div><span class="big" id="dBar">1</span><span class="of" id="dBars">/ 12</span></div></div>
           <div class="ro"><div class="lbl">Beat</div><div class="bpips" id="dPips"></div></div>
           <div class="ro"><div class="lbl">Pass</div><div class="mid" id="dPass">–</div></div>
-          <div class="secinfo" id="dSec"></div>
         </div>
         <div class="scenes" id="scenes"></div>
       </div>
@@ -333,8 +328,33 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
         <button id="countBtn" title="One bar of clicks before playback starts (C)">Count-in</button>
         <label class="field">Rec starts at <select id="recStart" title="B toggles"><option value="loop">Top of loop</option><option value="bar">Next bar</option></select></label>
       </div>
-      <div class="loopbar" id="loopbar" title="Click to jump (snaps to the beat; Shift-click for exact)"><div class="sec" id="loopSec"></div><div class="done" id="loopDone"></div><div class="head" id="loopHead"></div></div>
+      <div class="rulerrow">
+        <div class="rl">Timeline<br><span id="zoomInfo"></span></div>
+        <div class="ruler" id="ruler" title="Click to jump · drag the box to pan · drag its edges to zoom · drag elsewhere to zoom to that range · scroll to zoom, Shift+scroll to pan">
+          <div class="vbox" id="vbox"><i class="a"></i><i class="b"></i></div>
+          <div class="rhead" id="rhead"></div>
+        </div>
+        <div class="rr">
+          <button id="zoomOut" title="Zoom out (-)">−</button>
+          <button id="zoomIn" title="Zoom in (=)">+</button>
+          <button id="zoomFit" title="Show the whole scene (F)">Fit</button>
+        </div>
+      </div>
+      <div class="rulerrow zrow">
+        <div class="sp"></div>
+        <div class="zlane" id="zlane" title="Click to move the playhead (snaps to the beat, Shift-click for exact) · drag to pan · scroll to zoom"><canvas></canvas></div>
+        <div class="sp"></div>
+      </div>
       <div id="lockNote" class="lock"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div id="trackList"></div>
+    <div class="tfoot">
+      <button id="addTrack" title="Add a track (N)">+ Add track</button>
+      <button id="removeTrack" title="Remove the last track (only when it's empty)">− Remove last track</button>
+      <span class="note">Click a clip to select it, drag to move, drag its edges to crop. ⟲ on a clip turns looping on: drag its right edge to repeat, the bar on top to pick what loops. Shift while dragging snaps to beats, Alt turns snapping off (handy for fixing timing). Scroll over the tracks to zoom; Shift+scroll or Shift+drag to pan. Click the thin ruler above the tracks to move the playhead. Drop a WAV/MP3 onto a track to load it there.</span>
     </div>
   </div>
 
@@ -347,28 +367,6 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
     <div class="pbody">
       <div class="grid" id="grid"></div>
       <div class="note" style="margin-top:8px">Type a chord into any bar. Click the rest of a bar to jump playback there.</div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="rulerrow">
-      <div class="rl">Loop section<br><span style="text-transform:none;letter-spacing:0">drag to select</span></div>
-      <div class="ruler" id="ruler" title="Drag to select bars to loop · drag the blue handles to adjust · click to jump">
-        <div class="rsel" id="rsel"><i class="a"></i><i class="b"></i></div>
-        <div class="rhead" id="rhead"></div>
-      </div>
-      <div class="rr">
-        <button id="secStart" title="Start the section at the current bar ([)">[</button>
-        <button id="secEnd" title="End the section after the current bar (])">]</button>
-        <button id="secBtn" title="Loop the section on / off (L)">⟲ Loop</button>
-        <button id="secClear" title="Remove the section (Shift+L)">✕</button>
-      </div>
-    </div>
-    <div id="trackList"></div>
-    <div class="tfoot">
-      <button id="addTrack" title="Add a track (N)">+ Add track</button>
-      <button id="removeTrack" title="Remove the last track (only when it's empty)">− Remove last track</button>
-      <span class="note">Click a clip to select it, drag to move, drag its edges to crop. ⟲ on a clip turns looping on: drag its right edge to repeat, the bar on top to pick what loops. Shift while dragging snaps to beats. Drop a WAV/MP3 onto a track to load it there.</span>
     </div>
   </div>
 
@@ -416,13 +414,14 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
       <div><span class="kk"><kbd>Ctrl/⌘</kbd><kbd>C</kbd><kbd>V</kbd></span>Copy the selected clip / paste at the current bar</div>
       <div><span class="kk"><kbd>Ctrl/⌘</kbd><kbd>D</kbd></span>Duplicate the selected clip right after itself</div>
       <div><span class="kk"><kbd>Ctrl/⌘</kbd><kbd>⇧</kbd><kbd>Z</kbd></span>Redo</div>
-      <div><span class="kk"><kbd>Home</kbd></span>Go to bar 1 (or section start), same as |◀</div>
+      <div><span class="kk"><kbd>Home</kbd></span>Go to bar 1, same as |◀</div>
       <div><span class="kk"><kbd>←</kbd><kbd>→</kbd></span>Previous / next bar</div>
       <div><span class="kk"><kbd>⇧</kbd><kbd>←</kbd><kbd>→</kbd></span>Back / forward one beat</div>
-      <div><span class="kk"><kbd>[</kbd></span>Section starts at the current bar</div>
-      <div><span class="kk"><kbd>]</kbd></span>Section ends after the current bar</div>
-      <div><span class="kk"><kbd>L</kbd></span>Loop section on / off</div>
-      <div><span class="kk"><kbd>⇧</kbd><kbd>L</kbd></span>Remove the section</div>
+      <div><span class="kk">Scroll</span>Zoom (over the tracks or timeline)</div>
+      <div><span class="kk"><kbd>⇧</kbd> Scroll / drag</span>Pan (drag works anywhere on the tracks)</div>
+      <div><span class="kk"><kbd>-</kbd><kbd>=</kbd></span>Zoom out / in</div>
+      <div><span class="kk"><kbd>F</kbd></span>Fit the whole scene</div>
+      <div><span class="kk"><kbd>Alt</kbd> drag</span>Move or crop a clip without snapping</div>
       <div><span class="kk"><kbd>↑</kbd><kbd>↓</kbd></span>Tempo ±1 BPM (with ⇧: ±5)</div>
       <div><span class="kk"><kbd>T</kbd></span>Tap tempo</div>
       <div><span class="kk"><kbd>M</kbd></span>Metronome on / off</div>
@@ -437,8 +436,8 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
       When stopped, a track's REC button counts in and records from the playback position. While playing, it waits for the top of the loop (or the next bar). Press it again to stop; the take becomes a clip rounded up to whole bars. A take also stops where the loop wraps.
       A track can hold several clips. Moving, cropping or recording a clip over another one trims the older one away.
       Turn on a clip's loop with ⟲: the bar on top marks the part that repeats, and dragging the clip's right edge repeats it further. Audio before the loop start plays once, like an intro.
-      Each scene has its own length, chords and loop section. Tempo and meter are shared and lock once there's audio.
-      Click an empty part of a track or the progress bar to jump there. Everything is kept in this browser between visits.
+      Each scene has its own length and chords. Tempo and meter are shared and lock once there's audio.
+      Click an empty part of a track or the timeline to jump there. Everything is kept in this browser between visits.
     </div>
   </div>
 </div>
@@ -472,7 +471,7 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
 </div>
 <div id="mbar">
   <button id="mPlay" class="play" title="Play / stop">▶</button>
-  <button id="mStart" class="tostart" title="Go to bar 1 / section start">|◀</button>
+  <button id="mStart" class="tostart" title="Go to bar 1">|◀</button>
   <button id="mPerf" class="perfrec" title="Record performance">⏺</button>
   <button id="mIn" title="Include your input in the performance">🎤</button>
   <div class="mro"><span class="mbig" id="mBar">1</span><span class="of" id="mBars">/ 12</span><span class="mpips" id="mPips"></span></div>
@@ -527,21 +526,17 @@ function applyTheme(){
 mql.addEventListener ? mql.addEventListener('change', () => { if (S.theme === 'system') applyTheme(); }) : mql.addListener(() => { if (S.theme === 'system') applyTheme(); });
 
 /* ---------------- scenes (metadata) ---------------- */
-// scene = {name, bars, chords[], region{a,b,on}, clips: [track] -> [clip]}; SC is the active one.
+// scene = {name, bars, chords[], clips: [track] -> [clip], view{a,b} (zoom, in beats; not saved)}; SC is the active one.
 const MAX_SCENES = 8;
-const newSceneMeta = (name, bars = 8, chords = null) => ({name, bars, chords: chords ? chords.slice() : Array(bars).fill(''), region: {a:0, b:0, on:false}, clips: []});
+const newSceneMeta = (name, bars = 8, chords = null) => ({name, bars, chords: chords ? chords.slice() : Array(bars).fill(''), clips: [], view: null});
 let scenes = [], sceneIdx = 0, SC = null, queued = null;
 function ensureScenes(){
   const src = Array.isArray(S.scenes) && S.scenes.length ? S.scenes : [{name: 'Scene 1', bars: 8}];
-  scenes = src.map((x, i) => {
-    const m = newSceneMeta(x.name || 'Scene ' + (i + 1), clamp(Math.round(x.bars) || 8, 1, 64), Array.isArray(x.chords) ? x.chords : null);
-    if (x.region && typeof x.region.a === 'number') m.region = {a: x.region.a, b: x.region.b, on: !!x.region.on};
-    return m;
-  });
+  scenes = src.map((x, i) => newSceneMeta(x.name || 'Scene ' + (i + 1), clamp(Math.round(x.bars) || 8, 1, 64), Array.isArray(x.chords) ? x.chords : null));
   sceneIdx = clamp(S.sceneIdx || 0, 0, scenes.length - 1);
   SC = scenes[sceneIdx];
 }
-function syncSceneMeta(){ S.scenes = scenes.map(x => ({name: x.name, bars: x.bars, chords: x.chords, region: x.region})); S.sceneIdx = sceneIdx; }
+function syncSceneMeta(){ S.scenes = scenes.map(x => ({name: x.name, bars: x.bars, chords: x.chords})); S.sceneIdx = sceneIdx; }
 ensureScenes();
 
 /* ---------------- audio state ---------------- */
@@ -570,15 +565,56 @@ timing();
 const totalBeats = () => SC.bars * S.bpb;
 const barLen = () => S.bpb * beatDur;
 const cueSec = () => S.cueBeat * beatDur;
-function regionValid(){ const r = SC.region; return r.b > r.a && r.a >= 0 && r.b <= SC.bars; }
-/** The window playback loops over, in bars / seconds / frames / beats. */
+/** The window playback loops over (always the whole scene), in bars / seconds / frames / beats. */
 function win(){
-  const on = SC.region.on && regionValid();
-  const a = on ? SC.region.a : 0, b = on ? SC.region.b : SC.bars;
-  const w0 = a * barLen(), w1 = b === SC.bars ? L : b * barLen();
-  const w0f = Math.round(w0 * sr), w1f = b === SC.bars ? loopFrames : Math.round(w1 * sr);
-  return {on, a, b, w0, w1, lw: w1 - w0, w0f, lwf: w1f - w0f, w0b: a * S.bpb, lwb: (b - a) * S.bpb};
+  return {a: 0, b: SC.bars, w0: 0, w1: L, lw: L, w0f: 0, lwf: loopFrames, w0b: 0, lwb: totalBeats()};
 }
+
+/* ---------------- zoom (visible part of the scene, in beats) ---------------- */
+const MIN_VIEW = 1;
+const minView = () => Math.min(MIN_VIEW, totalBeats());
+function view(){
+  const TB = totalBeats();
+  if (!SC.view) SC.view = {a: 0, b: TB};
+  const v = SC.view, span = clamp(v.b - v.a, minView(), TB), a = clamp(v.a, 0, TB - span);
+  if (a !== v.a || a + span !== v.b) SC.view = {a, b: a + span};
+  return SC.view;
+}
+const viewFull = () => { const v = view(); return v.b - v.a >= totalBeats() - 1e-9; };
+function setView(a, b){
+  const TB = totalBeats(), span = clamp(b - a, minView(), TB);
+  a = clamp(a, 0, TB - span);
+  const v = view();
+  if (Math.abs(v.a - a) < 1e-9 && Math.abs(v.b - (a + span)) < 1e-9) return;
+  SC.view = {a, b: a + span};
+  tracks.forEach(t => t.dirty = true);
+  renderTimeline();
+}
+/** Zoom by factor (>1 zooms out) keeping `beat` at the same spot on screen. */
+function zoomAt(beat, factor){
+  const v = view(), TB = totalBeats(), span = clamp((v.b - v.a) * factor, minView(), TB), f = (beat - v.a) / (v.b - v.a);
+  const a = beat - f * span; setView(a, a + span);
+}
+function zoomStep(factor){
+  const v = view(), cb = currentBeat();
+  zoomAt(cb >= v.a && cb <= v.b ? cb : (v.a + v.b) / 2, factor);
+}
+const panBy = beats => { const v = view(); setView(v.a + beats, v.b + beats); };
+/** Grab-style pan: the view that was v0 follows the pointer moved dx px across a w-px lane. */
+function panFrom(v0, dx, w){ const d = -dx / w * (v0.b - v0.a); setView(v0.a + d, v0.b + d); }
+/** Wheel over a lane or the timeline: scroll zooms around `beat`, Shift+scroll (or a sideways swipe) pans. */
+function wheelView(e, el, beat){
+  e.preventDefault();
+  const w = el.getBoundingClientRect().width, k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? w : 1;
+  let dx = e.deltaX * k, dy = e.deltaY * k;
+  if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+  const v = view();
+  if (Math.abs(dx) > Math.abs(dy)) panBy(dx / w * (v.b - v.a));
+  else if (dy) zoomAt(beat, Math.exp(clamp(dy, -200, 200) * 0.0025));
+}
+/** Lane pixel <-> beat, for a lane w px wide showing the current view. */
+const vx = (b, w) => { const v = view(); return (b - v.a) / (v.b - v.a) * w; };
+const vbeat = (px, w) => { const v = view(); return v.a + px / w * (v.b - v.a); };
 function posAt(t){ const W = win(); return W.w0 + mod(t - epoch, W.lw); }
 function hasAudio(){ return scenes.some(x => x.clips.some(a => a && a.length)) || captures.length > 0; }
 function outLat(){ return ctx ? (ctx.baseLatency || 0) + (ctx.outputLatency || 0) : 0; }
@@ -1259,7 +1295,6 @@ function renameScene(i){
 function addScene(copyClips, name){
   if (scenes.length >= MAX_SCENES) { toast(`Up to ${MAX_SCENES} scenes.`); return null; }
   const sc = scenes.length, x = newSceneMeta(name || 'Scene ' + (sc + 1), SC.bars, SC.chords);
-  if (copyClips) x.region = Object.assign({}, SC.region);
   scenes.push(x);
   tracks.forEach(t => { const list = copyClips ? clipsOf(t).map(c => Object.assign({}, c, {id: newId()})) : []; x.clips[t.idx] = list; if (list.length) persistClips(sc, t.idx, list); });
   save(); renderScenes(); updateLock();
@@ -1476,7 +1511,7 @@ function addTrack(meta){
   wave.addEventListener('drop', e => {
     e.preventDefault(); e.stopPropagation(); wave.classList.remove('drop');
     const f = e.dataTransfer.files && e.dataTransfer.files[0];
-    if (f) loadFile(t, f, Math.floor(clamp(e.offsetX / wave.clientWidth, 0, 0.9999) * SC.bars) * S.bpb);
+    if (f) loadFile(t, f, Math.floor(clamp(vbeat(e.offsetX, wave.clientWidth), 0, totalBeats() - 1e-6) / S.bpb) * S.bpb);
   });
   if (ctx) applyGains();
   syncTrackButtons(t);
@@ -1484,20 +1519,31 @@ function addTrack(meta){
   save();
   return t;
 }
-/** Beat position as "bar" or "bar.beat" (1-based). */
-const fmtB = b => `${Math.floor(b / S.bpb) + 1}${mod(b, S.bpb) ? '.' + (mod(b, S.bpb) + 1) : ''}`;
+/** Beat position as "bar" or "bar.beat" (1-based); "≈" when it's between beats. */
+const fmtB = b => { const r = Math.round(b); return `${Math.abs(b - r) > 1e-3 ? '≈' : ''}${Math.floor(r / S.bpb) + 1}${mod(r, S.bpb) ? '.' + (mod(r, S.bpb) + 1) : ''}`; };
 const BRACE_H = 12;
 const FADE_H = 9;     // css px: size of the fade handle triangles
 const fmtMs = b => b * beatDur >= 1 ? (b * beatDur).toFixed(2) + ' s' : Math.round(b * beatDur * 1000) + ' ms';   // css px: height of the loop brace strip on top of a looping clip
 /** Clip boxes on a track, in css px of a w-wide lane. */
 function clipBoxes(t, w){
-  const TB = totalBeats(), X = b => clamp(b, 0, TB) / TB * w;
+  const TB = totalBeats(), X = b => vx(clamp(b, 0, TB), w);
   return (t.preview || clipsOf(t)).filter(c => c.s < TB).map(c => {
     const g = {c, sx: X(c.s), ex: X(clipEnd(c))};
     if (c.loop) { g.bx0 = X(c.s + c.la - c.off); g.bx1 = X(c.s + c.lb - c.off); }
     g.fx0 = X(c.s + (c.fi || 0)); g.fx1 = X(clipEnd(c) - (c.fo || 0)); g.fy = (c.loop ? BRACE_H : 0) + 1;
     return g;
   });
+}
+const EDGE_MIN = 1 / 16;   // beats: shortest a clip / loop can be cropped to
+/** Snap `target` (beats on the scene timeline) to the nearest grid line inside [lo, hi];
+    if no grid line fits there, follow the pointer within the limits. `free` turns snapping off. */
+function snapIn(target, lo, hi, unit, free){
+  if (hi < lo) return lo;
+  if (free) return clamp(target, lo, hi);
+  let v = Math.round(target / unit) * unit;
+  if (v < lo - 1e-9) v = Math.ceil(lo / unit - 1e-9) * unit;
+  if (v > hi + 1e-9) v = Math.floor(hi / unit + 1e-9) * unit;
+  return v >= lo - 1e-9 && v <= hi + 1e-9 ? clamp(v, lo, hi) : clamp(target, lo, hi);
 }
 function initClipUI(t, wave){
   const btn = wave.querySelector('.rep');
@@ -1527,7 +1573,7 @@ function initClipUI(t, wave){
   const hover = (px, py, w) => {
     const h = hit(px, py, w);
     wave.style.cursor = ['l', 'r', 'la', 'lb', 'fi', 'fo'].includes(h.mode) ? 'ew-resize' : (h.mode === 'move' || h.mode === 'lmove') ? 'grab' : 'pointer';
-    wave.title = TIPS[h.mode] + (['none', 'fi', 'fo'].includes(h.mode) ? '' : ' · Shift: snap to beats');
+    wave.title = TIPS[h.mode] + (['none', 'fi', 'fo'].includes(h.mode) ? '' : ' · Shift: snap to beats · Alt: no snapping') + ' · scroll to zoom · Shift+scroll or Shift+drag to pan';
     const g = h.g || clipBoxes(t, w).find(g => px >= g.sx && px <= g.ex);
     if (!g || g.ex - g.sx < 26) { btn.hidden = true; return; }
     btn.hidden = false; btn.dataset.id = g.c.id;
@@ -1539,8 +1585,11 @@ function initClipUI(t, wave){
     if (e.button !== 0 || e.target === btn) return;
     tol = e.pointerType === 'touch' ? 16 : 6;
     const {px, py, w} = rel(e), h = hit(px, py, w);
-    drag = {mode: h.mode, c0: h.g ? h.g.c : null, list0: clipsOf(t), x0: e.clientX, w, moved: false};
-    if (drag.c0) { select(t, drag.c0.id); }
+    if (e.shiftKey) drag = {mode: 'pan', c0: null, hitC: h.g ? h.g.c : null, v0: Object.assign({}, view()), x0: e.clientX, w, moved: false};   // Shift+drag pans
+    else {
+      drag = {mode: h.mode, c0: h.g ? h.g.c : null, list0: clipsOf(t), x0: e.clientX, w, moved: false};
+      if (drag.c0) { select(t, drag.c0.id); }
+    }
     try { wave.setPointerCapture(e.pointerId); } catch (err) {}
   });
   wave.addEventListener('pointermove', e => {
@@ -1548,23 +1597,35 @@ function initClipUI(t, wave){
     if (!drag) { hover(px, py, w); return; }
     if (!drag.moved && Math.abs(e.clientX - drag.x0) < 4) return;
     drag.moved = true;
+    if (drag.mode === 'pan') { btn.hidden = true; wave.style.cursor = 'grabbing'; panFrom(drag.v0, e.clientX - drag.x0, w); return; }
     const c0 = drag.c0; if (!c0) return;
     btn.hidden = true;
     wave.style.cursor = drag.mode === 'move' || drag.mode === 'lmove' ? 'grabbing' : 'ew-resize';
-    const TB = totalBeats(), unit = e.shiftKey ? 1 : S.bpb;
-    const raw = (e.clientX - drag.x0) / w * TB, db = Math.round(raw / unit) * unit;
-    const minLen = Math.min(unit, c0.len), minLoop = Math.min(unit, c0.lb - c0.la);
-    const n = Object.assign({}, c0);
+    const TB = totalBeats(), v = view(), free = e.altKey, unit = free ? 0.25 : e.shiftKey ? 1 : S.bpb;
+    const raw = (e.clientX - drag.x0) / w * (v.b - v.a), db = free ? raw : Math.round(raw / unit) * unit;
+    const minLen = Math.min(unit, c0.len);
+    let n = Object.assign({}, c0);
     switch (drag.mode) {
-      case 'move': n.s = clamp(c0.s + db, 0, TB - 1); break;
+      case 'move': {
+        // moving past bar 1 trims the clip's head instead of stopping (so a late take can be pulled earlier)
+        const s = clamp(c0.s + db, -(c0.len - minLen), TB - Math.min(1, unit));
+        drag.ds = s - c0.s;
+        if (s >= 0) n.s = s;
+        else n = Object.assign(subClip(Object.assign({}, c0, {s}), -s, c0.len), {id: c0.id});
+        break;
+      }
+      // edges snap to the scene's grid (not to whole bars relative to where the edge was), with a tiny minimum length
       case 'l': {
-        const hi = Math.min(c0.len - minLen, c0.loop ? c0.la - c0.off : Infinity);
-        const d = clamp(db, Math.max(-c0.off, -c0.s), hi);
+        const lo = Math.max(c0.s - c0.off, 0), hi = Math.min(clipEnd(c0) - EDGE_MIN, c0.loop ? c0.s + c0.la - c0.off : Infinity);
+        const d = snapIn(c0.s + raw, lo, hi, unit, free) - c0.s;
         n.s = c0.s + d; n.off = c0.off + d; n.len = c0.len - d; break;
       }
-      case 'r': n.len = clamp(c0.len + db, minLen, c0.loop ? Math.max(c0.len, TB - c0.s) : c0.ab - c0.off); break;
-      case 'la': n.la = clamp(c0.la + db, c0.off, c0.lb - minLoop); break;
-      case 'lb': n.lb = clamp(c0.lb + db, c0.la + minLoop, c0.ab); break;
+      case 'r': {
+        const hi = c0.s + (c0.loop ? Math.max(c0.len, TB - c0.s) : c0.ab - c0.off);
+        n.len = snapIn(clipEnd(c0) + raw, c0.s + EDGE_MIN, hi, unit, free) - c0.s; break;
+      }
+      case 'la': { const z = c0.s - c0.off; n.la = snapIn(z + c0.la + raw, z + c0.off, z + c0.lb - EDGE_MIN, unit, free) - z; break; }
+      case 'lb': { const z = c0.s - c0.off; n.lb = snapIn(z + c0.lb + raw, z + c0.la + EDGE_MIN, z + c0.ab, unit, free) - z; break; }
       case 'lmove': { const d = clamp(db, c0.off - c0.la, c0.ab - c0.lb); n.la = c0.la + d; n.lb = c0.lb + d; break; }
       case 'fi': n.fi = clamp((c0.fi || 0) + raw, 0, c0.len - (c0.fo || 0)); if (n.fi < 0.02) n.fi = 0; break;
       case 'fo': n.fo = clamp((c0.fo || 0) - raw, 0, c0.len - (c0.fi || 0)); if (n.fo < 0.02) n.fo = 0; break;
@@ -1575,8 +1636,9 @@ function initClipUI(t, wave){
     drag.n = n;
     t.preview = placeClip(drag.list0, n); t.dirty = true;
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (t.preview) { t.data = render(t.preview); t.dirty = true; } });
+    const nudge = drag.mode === 'move' && Math.abs(drag.ds - Math.round(drag.ds)) > 1e-6 ? ` · ${drag.ds < 0 ? '−' : '+'}${fmtMs(Math.abs(drag.ds))}` : '';
     t.info.textContent = drag.mode === 'fi' ? `fade in ${fmtMs(n.fi)}` : drag.mode === 'fo' ? `fade out ${fmtMs(n.fo)}` : drag.mode === 'la' || drag.mode === 'lb' || drag.mode === 'lmove'
-      ? `loop ${fmtB(n.s + n.la - n.off)}–${fmtB(n.s + n.lb - n.off)}` : `${fmtB(n.s)}–${fmtB(clipEnd(n))}`;
+      ? `loop ${fmtB(n.s + n.la - n.off)}–${fmtB(n.s + n.lb - n.off)}` : `${fmtB(n.s)}–${fmtB(clipEnd(n))}${nudge}`;
   });
   const endDrag = commit => {
     const d = drag; drag = null;
@@ -1588,10 +1650,16 @@ function initClipUI(t, wave){
   wave.addEventListener('pointerup', e => {
     if (!drag) return;
     const d = drag, {px, py, w} = rel(e);
-    if (!d.moved) { drag = null; if (!d.c0) { select(t, null); seekFrac(px / w, e.shiftKey); } hover(px, py, w); return; }
+    if (!d.moved) {
+      drag = null;
+      if (d.hitC) select(t, d.hitC.id);
+      else if (!d.c0) { select(t, null); seekBeats(clamp(vbeat(px, w), 0, totalBeats() - 1e-6), e.shiftKey); }
+      hover(px, py, w); return;
+    }
+    if (d.mode === 'pan') { drag = null; hover(px, py, w); return; }
     endDrag(true); hover(px, py, w);
   });
-  wave.addEventListener('pointercancel', () => { if (drag) endDrag(false); });
+  wave.addEventListener('pointercancel', () => { if (drag && drag.mode === 'pan') drag = null; else if (drag) endDrag(false); });
   wave.addEventListener('pointerleave', () => { if (!drag) btn.hidden = true; });
   btn.addEventListener('pointerdown', e => e.stopPropagation());
   btn.addEventListener('click', e => {
@@ -1703,16 +1771,11 @@ function seekBeats(beats, free, wrapInWindow){
   let b = free ? beats : Math.round(beats);
   if (wrapInWindow) b = W.w0b + mod(b - W.w0b, W.lwb);
   b = mod(b, totalBeats());
-  if (W.on && (b < W.w0b - 1e-9 || b >= W.w0b + W.lwb - 1e-9)) {
-    toast(`That's outside the looped section (bars ${W.a + 1}–${W.b}). Press L to turn section looping off.`);
-    return;
-  }
   S.cueBeat = b; save();
   if (playing) reanchor(b * beatDur);
   lastBar = -2;
 }
-function seekFrac(frac, free){ seekBeats(clamp(frac, 0, 0.99999) * totalBeats(), free); }
-function goStart(){ seekBeats(win().w0b); }
+function goStart(){ seekBeats(0); }
 
 function schedule(){
   if (queued && ctx.currentTime >= queued.at - 0.1) doSwitch();
@@ -1742,89 +1805,84 @@ function click(t, lvl){
   o.onended = () => { const i = clicks.indexOf(o); if (i >= 0) clicks.splice(i, 1); };
 }
 
-/* ---------------- section (loop region) ---------------- */
-function currentBarIdx(){ return clamp(Math.floor(currentBeat() / S.bpb + 1e-6), 0, SC.bars - 1); }
-function setRegion(a, b, on){
-  a = clamp(a, 0, SC.bars - 1); b = clamp(b, a + 1, SC.bars);
-  const pos = hearPos();
-  SC.region = {a, b, on: on !== undefined ? on : SC.region.on};
-  save(); renderRegion();
-  if (playing) reanchor(pos);
+/* ---------------- timeline (whole scene, with the visible part boxed) ---------------- */
+function renderTimeline(){
+  const v = view(), TB = totalBeats(), box = $('#vbox'), full = viewFull();
+  box.style.left = (v.a / TB * 100) + '%'; box.style.width = ((v.b - v.a) / TB * 100) + '%';
+  box.classList.toggle('full', full);
+  const b0 = Math.floor(v.a / S.bpb + 1e-6) + 1, b1 = Math.max(b0, Math.ceil(v.b / S.bpb - 1e-6));
+  $('#zoomInfo').textContent = full ? 'scroll to zoom' : b0 === b1 ? `bar ${b0}` : `bars ${b0}–${b1}`;
+  $('#zoomOut').disabled = full; $('#zoomIn').disabled = v.b - v.a <= minView() + 1e-9;
 }
-function regionStartHere(){
-  const bar = currentBarIdx(), r = SC.region;
-  if (regionValid() && bar < r.b) setRegion(bar, r.b, true);
-  else setRegion(bar, SC.bars, true);
+/** Bar lines + numbers on the timeline; numbers thin out when bars get narrow. */
+function buildTicks(){
+  const ru = $('#ruler'), w = ru.clientWidth || 600;
+  ru.querySelectorAll('.t').forEach(e => e.remove());
+  let every = 1; while (every < SC.bars && w / SC.bars * every < 26) every *= 2;
+  for (let b = 0; b < SC.bars; b++) {
+    const t = document.createElement('div'); t.className = 't' + (b % every ? ' minor' : ''); t.style.left = (b / SC.bars * 100) + '%';
+    if (!(b % every)) t.innerHTML = `<span>${b + 1}</span>`;
+    ru.insertBefore(t, ru.firstChild);
+  }
 }
-function regionEndHere(){
-  const bar = currentBarIdx(), r = SC.region;
-  if (regionValid() && bar + 1 > r.a) setRegion(r.a, bar + 1, true);
-  else setRegion(0, bar + 1, true);
-}
-function toggleRegion(){
-  if (!regionValid()) { toast('Drag across bars on the Loop section ruler, or use [ and ], to make a section.'); return; }
-  const pos = hearPos();
-  SC.region.on = !SC.region.on; save(); renderRegion();
-  if (playing) reanchor(pos);
-  toast(SC.region.on ? `Looping bars ${SC.region.a + 1}–${SC.region.b}` : 'Section looping off, playing the whole form');
-}
-function clearRegion(){
-  const pos = hearPos();
-  SC.region = {a:0, b:0, on:false}; save(); renderRegion();
-  if (playing) reanchor(pos);
-}
-function renderRegion(){
-  const valid = regionValid(), r = SC.region, on = valid && r.on;
-  const sel = $('#rsel'), ls = $('#loopSec');
-  sel.style.display = valid ? 'block' : 'none';
-  if (valid) { sel.style.left = (r.a / SC.bars * 100) + '%'; sel.style.width = ((r.b - r.a) / SC.bars * 100) + '%'; }
-  sel.classList.toggle('off', !on);
-  ls.style.display = on ? 'block' : 'none';
-  if (on) { ls.style.left = (r.a / SC.bars * 100) + '%'; ls.style.width = ((r.b - r.a) / SC.bars * 100) + '%'; }
-  $('#secBtn').classList.toggle('on', on);
-  $('#secClear').disabled = !valid;
-  $('#dSec').textContent = on ? `⟲ BARS ${r.a + 1}–${r.b}` : '';
-  cells.forEach((c, i) => c.el.classList.toggle('out', on && (i < r.a || i >= r.b)));
-}
-function initRuler(){
+function initTimeline(){
   const ru = $('#ruler');
   let drag = null;
-  const fracBars = e => { const r = ru.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 0.99999) * SC.bars; };
+  const beatAt = e => { const r = ru.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 1) * totalBeats(); };
+  const zone = e => {
+    const r = ru.getBoundingClientRect(), v = view(), TB = totalBeats(), px = e.clientX - r.left;
+    const ax = v.a / TB * r.width, bx = v.b / TB * r.width, tol = e.pointerType === 'touch' ? 14 : 8;
+    const da = Math.abs(px - ax), dB = Math.abs(px - bx);
+    if (Math.min(da, dB) < tol) return da < dB ? 'a' : 'b';
+    return px > ax && px < bx && !viewFull() ? 'pan' : 'new';   // fully zoomed out: dragging picks a range to zoom to
+  };
   ru.addEventListener('pointerdown', e => {
-    const fb = fracBars(e), rect = ru.getBoundingClientRect(), px = e.clientX - rect.left, r = SC.region;
-    let mode = 'new';
-    if (regionValid()) {
-      const ax = r.a / SC.bars * rect.width, bx = r.b / SC.bars * rect.width;
-      if (Math.abs(px - ax) < 9) mode = 'a'; else if (Math.abs(px - bx) < 9) mode = 'b';
-    }
-    drag = {mode, anchor: Math.floor(fb), x: e.clientX, moved: false, pos: hearPos(), orig: Object.assign({}, r)};
-    ru.setPointerCapture(e.pointerId);
+    if (e.button !== 0) return;
+    drag = {mode: zone(e), x: e.clientX, b0: beatAt(e), v0: Object.assign({}, view()), moved: false};
+    try { ru.setPointerCapture(e.pointerId); } catch (err) {}
   });
   ru.addEventListener('pointermove', e => {
-    const rect = ru.getBoundingClientRect(), r = SC.region;
-    if (!drag) {
-      let near = false;
-      if (regionValid()) { const px = e.clientX - rect.left; near = Math.abs(px - r.a / SC.bars * rect.width) < 9 || Math.abs(px - r.b / SC.bars * rect.width) < 9; }
-      ru.style.cursor = near ? 'ew-resize' : 'crosshair';
-      return;
-    }
+    if (!drag) { const z = zone(e); ru.style.cursor = z === 'a' || z === 'b' ? 'ew-resize' : z === 'pan' ? 'grab' : 'pointer'; return; }
     if (!drag.moved && Math.abs(e.clientX - drag.x) < 4) return;
     drag.moved = true;
-    const fb = fracBars(e);
-    if (drag.mode === 'a') SC.region = {a: clamp(Math.round(fb), 0, r.b - 1), b: r.b, on: true};
-    else if (drag.mode === 'b') SC.region = {a: r.a, b: clamp(Math.round(fb), r.a + 1, SC.bars), on: true};
-    else { const x = Math.floor(fb); SC.region = {a: Math.min(drag.anchor, x), b: Math.max(drag.anchor, x) + 1, on: true}; }
-    renderRegion();
+    const b = beatAt(e), {v0} = drag, mv = minView();
+    if (drag.mode === 'pan') { ru.style.cursor = 'grabbing'; const d = b - drag.b0; setView(v0.a + d, v0.b + d); }
+    else if (drag.mode === 'a') setView(Math.min(b, v0.b - mv), v0.b);
+    else if (drag.mode === 'b') setView(v0.a, Math.max(b, v0.a + mv));
+    else { const a = Math.min(b, drag.b0), z = Math.max(b, drag.b0); if (z - a >= mv) setView(a, z); }
   });
   const end = e => {
-    if (!drag) return;
-    const d = drag; drag = null;
-    if (!d.moved) { seekBeats(Math.floor(fracBars(e)) * S.bpb); return; }
-    save();
-    if (playing) reanchor(d.pos);
+    const d = drag; drag = null; if (!d) return;
+    if (!d.moved) seekBeats(clamp(beatAt(e), 0, totalBeats() - 1e-6), e.shiftKey);
   };
   ru.addEventListener('pointerup', end);
-  ru.addEventListener('pointercancel', () => { if (drag) { SC.region = drag.orig; drag = null; renderRegion(); } });
+  ru.addEventListener('pointercancel', () => { if (drag) { setView(drag.v0.a, drag.v0.b); drag = null; } });
+  ru.addEventListener('wheel', e => wheelView(e, ru, beatAt(e)), {passive: false});
+  // zoomed ruler: click sets the playhead, drag pans
+  const zl = $('#zlane');
+  let zd = null;
+  const zrel = e => { const r = zl.getBoundingClientRect(); return {px: e.clientX - r.left, w: r.width}; };
+  zl.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    zd = {x: e.clientX, v0: Object.assign({}, view()), moved: false};
+    try { zl.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  zl.addEventListener('pointermove', e => {
+    if (!zd) return;
+    if (!zd.moved && Math.abs(e.clientX - zd.x) < 4) return;
+    zd.moved = true; zl.style.cursor = 'grabbing';
+    panFrom(zd.v0, e.clientX - zd.x, zrel(e).w);
+  });
+  zl.addEventListener('pointerup', e => {
+    const d = zd; zd = null; zl.style.cursor = ''; if (!d || d.moved) return;
+    const {px, w} = zrel(e);
+    seekBeats(clamp(vbeat(px, w), 0, totalBeats() - 1e-6), e.shiftKey);
+  });
+  zl.addEventListener('pointercancel', () => { zd = null; zl.style.cursor = ''; });
+  zl.addEventListener('wheel', e => { const {px, w} = zrel(e); wheelView(e, zl, vbeat(px, w)); }, {passive: false});
+  $('#zoomIn').addEventListener('click', () => zoomStep(0.5));
+  $('#zoomOut').addEventListener('click', () => zoomStep(2));
+  $('#zoomFit').addEventListener('click', () => setView(0, totalBeats()));
 }
 
 /* ---------------- grid ---------------- */
@@ -1853,26 +1911,43 @@ function buildGrid(){
   for (let i = 0; i < S.bpb; i++) { const p = document.createElement('i'); mp.appendChild(p); mpipEls.push(p); }
   const dp = $('#dPips'); dp.innerHTML = ''; pipEls = [];
   for (let i = 0; i < S.bpb; i++) { const p = document.createElement('i'); if (!i) p.className = 'down'; dp.appendChild(p); pipEls.push(p); }
-  [['#loopbar', true], ['#ruler', false]].forEach(([sel, skipFirstLine]) => {
-    const lb = $(sel);
-    lb.querySelectorAll('.t').forEach(e => e.remove());
-    for (let b = 0; b < SC.bars; b++) {
-      const t = document.createElement('div'); t.className = 't'; t.style.left = (b / SC.bars * 100) + '%';
-      if (b === 0 && skipFirstLine) t.style.background = 'transparent';
-      t.innerHTML = `<span>${b + 1}</span>`;
-      lb.insertBefore(t, lb.firstChild);
-    }
-  });
-  if (!regionValid()) SC.region = {a:0, b:0, on:false};
+  buildTicks();
   tracks.forEach(t => t.dirty = true);
   lastBar = -2;
-  renderRegion();
+  renderTimeline();
 }
 function setChordsOpen(o){ S.chordsOpen = o; $('#chordPanel').classList.toggle('closed', !o); save(); }
 
 /* ---------------- drawing ---------------- */
 const dpr = () => window.devicePixelRatio || 1;
+/** The zoomed ruler above the tracks: bar / beat numbers for the visible part, plus the playhead. */
+function drawZlane(lp, live, rec){
+  const cv = $('#zlane canvas'), w = cv.width, h = cv.height, D = dpr();
+  if (w < 2) return;
+  const g = cv.getContext('2d');
+  g.clearRect(0, 0, w, h);
+  const v = view(), ppb = w / (v.b - v.a), X = b => (b - v.a) * ppb, barW = S.bpb * ppb, beats = totalBeats();
+  const bar0 = Math.max(0, Math.floor(v.a / S.bpb)), bar1 = Math.min(SC.bars, Math.ceil(v.b / S.bpb));
+  g.fillStyle = C['c-beat'];
+  if (ppb >= 4 * D) for (let k = Math.max(1, Math.ceil(v.a)); k < Math.min(beats, v.b + 1); k++) if (k % S.bpb) g.fillRect(Math.round(X(k)), h - 5 * D, 1, 5 * D);
+  g.fillStyle = C['c-bar'];
+  for (let b = Math.max(1, bar0); b <= bar1 && b < SC.bars; b++) g.fillRect(Math.round(X(b * S.bpb)), 0, Math.max(1, D), h);
+  g.fillStyle = C['c-label']; g.font = `${10 * D}px system-ui`;
+  let every = 1; while (every < SC.bars && barW * every < 22 * D) every *= 2;
+  const y = h / 2 + 3.5 * D;
+  for (let b = bar0; b < bar1; b++) {
+    if (!(b % every)) g.fillText(String(b + 1), X(b * S.bpb) + 4 * D, y);
+    if (ppb >= 40 * D) for (let k = 1; k < S.bpb; k++) g.fillText(`${b + 1}.${k + 1}`, X(b * S.bpb + k) + 4 * D, y);
+  }
+  g.fillStyle = live && rec ? C.rec : C.accent;
+  g.globalAlpha = live ? 1 : 0.55;
+  g.fillRect(Math.round((lp / beatDur - v.a) * ppb) - D, 0, 2 * D, h);
+  g.globalAlpha = 1;
+}
 function sizeCanvases(){
+  const zc = $('#zlane canvas'), zr = zc.getBoundingClientRect();
+  const zw = Math.max(1, Math.round(zr.width * dpr())), zh = Math.max(1, Math.round(zr.height * dpr()));
+  if (zc.width !== zw || zc.height !== zh) { zc.width = zw; zc.height = zh; }
   tracks.forEach(t => {
     const r = t.canvas.getBoundingClientRect();
     const w = Math.max(1, Math.round(r.width * dpr())), h = Math.max(1, Math.round(r.height * dpr()));
@@ -1885,17 +1960,25 @@ function drawWave(t){
   t.wave.width = w; t.wave.height = h;
   const g = t.wave.getContext('2d');
   g.clearRect(0, 0, w, h);
-  const barW = w / SC.bars;
+  const v = view(), beats = totalBeats(), ppb = w / (v.b - v.a), X = b => (b - v.a) * ppb, barW = S.bpb * ppb;
+  const bar0 = Math.max(0, Math.floor(v.a / S.bpb)), bar1 = Math.min(SC.bars, Math.ceil(v.b / S.bpb));
   g.fillStyle = C['c-alt'];
-  for (let b = 1; b < SC.bars; b += 2) g.fillRect(b * barW, 0, barW, h);
+  for (let b = bar0; b < bar1; b++) if (b % 2) g.fillRect(X(b * S.bpb), 0, barW, h);
   g.fillStyle = C['c-beat'];
-  const beats = totalBeats();
-  for (let k = 1; k < beats; k++) if (k % S.bpb) g.fillRect(Math.round(k / beats * w), h - 6 * D, 1, 6 * D);
+  const beatLines = ppb >= 28 * D;   // zoomed in: full-height beat lines help line things up
+  for (let k = Math.max(1, Math.ceil(v.a)); k < Math.min(beats, v.b + 1); k++) if (k % S.bpb) {
+    if (beatLines) { g.globalAlpha = 0.6; g.fillRect(Math.round(X(k)), 0, 1, h); g.globalAlpha = 1; }
+    else g.fillRect(Math.round(X(k)), h - 6 * D, 1, 6 * D);
+  }
   g.fillStyle = C['c-bar'];
-  for (let b = 1; b < SC.bars; b++) g.fillRect(Math.round(b * barW), 0, Math.max(1, D), h);
+  for (let b = Math.max(1, bar0); b <= bar1 && b < SC.bars; b++) g.fillRect(Math.round(X(b * S.bpb)), 0, Math.max(1, D), h);
   g.fillStyle = C['c-label'];
   g.font = `${10 * D}px system-ui`;
-  for (let b = 0; b < SC.bars; b++) g.fillText(String(b + 1), b * barW + 4 * D, 12 * D);
+  let every = 1; while (every < SC.bars && barW * every < 22 * D) every *= 2;
+  for (let b = bar0; b < bar1; b++) {
+    if (!(b % every)) g.fillText(String(b + 1), X(b * S.bpb) + 4 * D, 12 * D);
+    if (ppb >= 40 * D) for (let k = 1; k < S.bpb; k++) g.fillText(`${b + 1}.${k + 1}`, X(b * S.bpb + k) + 4 * D, 12 * D);
+  }
   t.drawnAudible = audible(t);
   const boxes = clipBoxes(t, w / D);
   if (boxes.length && t.data) {
@@ -1904,16 +1987,17 @@ function drawWave(t){
     let peak = 0;
     for (let i = 0; i < n; i += 64) { const v = Math.abs(d[i]); if (v > peak) peak = v; }
     const scale = (h * 0.4) / Math.max(0.05, Math.min(1, peak * 1.1));
-    const step = n / w, stride = Math.max(1, Math.floor(step / 256)), selC = selClip(t);
+    const fpb = beatDur * sr, f0 = v.a * fpb, step = (v.b - v.a) * fpb / w, stride = Math.max(1, Math.floor(step / 256)), selC = selClip(t);
     for (const b of boxes) {
       const c = b.c, sx = b.sx * D, ex = b.ex * D, isSel = selC && selC.id === c.id;
+      if (ex < 0 || sx > w) continue;
       g.globalAlpha = isSel ? 0.16 : 0.08; g.fillStyle = isSel ? C.accent : col; g.fillRect(sx, 0, ex - sx, h); g.globalAlpha = 1;
       // repeats of the loop are drawn a bit dimmer than the first pass
-      const wrap = c.loop ? (c.s + c.lb - c.off) / totalBeats() * w : Infinity;
+      const wrap = c.loop ? X(c.s + c.lb - c.off) : Infinity;
       g.fillStyle = col;
-      for (let x = Math.floor(sx); x < Math.min(w, ex); x++) {
+      for (let x = Math.max(0, Math.floor(sx)); x < Math.min(w, ex); x++) {
         let mn = 0, mx = 0;
-        const a = Math.floor(x * step), e = Math.min(n, Math.floor((x + 1) * step));
+        const a = Math.floor(f0 + x * step), e = Math.min(n, Math.max(a + 1, Math.floor(f0 + (x + 1) * step)));
         for (let i = a; i < e; i += stride) { const v = d[i]; if (v < mn) mn = v; else if (v > mx) mx = v; }
         const y1 = mid - mx * scale, y2 = mid - mn * scale;
         g.globalAlpha = x >= wrap ? 0.6 : 1;
@@ -1921,7 +2005,7 @@ function drawWave(t){
       }
       g.globalAlpha = 1;
       if (c.loop) {
-        const span = (c.lb - c.la) / totalBeats() * w;
+        const span = (c.lb - c.la) * ppb;
         g.strokeStyle = C.loop; g.lineWidth = 1.5 * D; g.setLineDash([4 * D, 3 * D]);
         for (let x = wrap; x < ex - 1 && span > 0; x += span) { g.beginPath(); g.moveTo(Math.round(x) + 0.5, BRACE_H * D); g.lineTo(Math.round(x) + 0.5, h); g.stroke(); }
         g.setLineDash([]);
@@ -2022,11 +2106,8 @@ function frame(){
     const mr = $('#mPerf'), pt = perf ? (perf.stopping ? '…' : fmtDur(Math.max(0, now - perf.t0))) : '⏺';
     mr.classList.toggle('live', !!perf); if (mr.textContent !== pt) mr.textContent = pt;
   }
-  $('#loopHead').style.left = (loopFrac * 100) + '%';
   $('#rhead').style.left = (loopFrac * 100) + '%';
-  const doneFrom = W.w0 / L;
-  $('#loopDone').style.left = (doneFrom * 100) + '%';
-  $('#loopDone').style.width = live ? Math.max(0, (loopFrac - doneFrom) * 100) + '%' : '0';
+  drawZlane(lp, live, recActive);
 
   const curBar = live ? bar : -1;
   if (curBar !== lastBar) {
@@ -2053,22 +2134,18 @@ function frame(){
     const g = t.canvas.getContext('2d'), w = t.canvas.width, h = t.canvas.height, D = dpr();
     g.clearRect(0, 0, w, h);
     g.drawImage(t.wave, 0, 0);
-    if (W.on) {
-      g.fillStyle = C['c-out'];
-      const x0 = W.w0 / L * w, x1 = W.w1 / L * w;
-      g.fillRect(0, 0, x0, h); g.fillRect(x1, 0, w - x1, h);
-    }
+    const v = view(), ppb = w / (v.b - v.a);
     let info = '';
     if (c && c.scene === sceneIdx) {
-      const TB = totalBeats(), x0 = c.s / TB * w;
+      const x0 = (c.s - v.a) * ppb;
       if (st === 'armed') {
         g.fillStyle = C.arm; g.fillRect(x0 - D, 0, 2 * D, h);
         const barsAway = Math.ceil((c.recStart - now) / BL - 1e-6);
         info = !playing ? 'armed' : barsAway <= 1 ? 'starts next bar' : `starts in ${barsAway} bars`;
       } else {
         const el = clamp((now - outLat() - c.recStart) / beatDur, 0, Math.min(c.maxBeats, (c.endFrame - c.startFrame) / sr / beatDur));
-        g.globalAlpha = 0.28; g.fillStyle = C.rec; g.fillRect(x0, 0, el / TB * w, h); g.globalAlpha = 1;
-        g.fillStyle = C.rec; g.fillRect(x0 + c.maxBeats / TB * w - 2 * D, 0, 2 * D, h);
+        g.globalAlpha = 0.28; g.fillStyle = C.rec; g.fillRect(x0, 0, el * ppb, h); g.globalAlpha = 1;
+        g.fillStyle = C.rec; g.fillRect(x0 + c.maxBeats * ppb - 2 * D, 0, 2 * D, h);
         const nb = Math.max(1, Math.ceil(el / S.bpb - 1e-6));
         info = `recording · ${nb} bar${nb > 1 ? 's' : ''}`;
       }
@@ -2076,7 +2153,7 @@ function frame(){
     if (!t.preview && t.info.textContent !== info) t.info.textContent = info;
     g.fillStyle = live && recActive && c ? C.rec : C.accent;
     g.globalAlpha = live ? 1 : 0.55;
-    g.fillRect(Math.round(loopFrac * w) - D, 0, 2 * D, h);
+    g.fillRect(Math.round((lp / beatDur - v.a) * ppb) - D, 0, 2 * D, h);
     g.globalAlpha = 1;
   }
 }
@@ -2095,10 +2172,10 @@ function updateLatUI(){
 }
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3200); }
 function setBars(v){
-  const pos = hearPos();
+  const pos = hearPos(), wasFull = viewFull();
   SC.bars = clamp(Math.round(v) || SC.bars, 1, 64); $('#bars').value = SC.bars;
   timing();
-  if (!regionValid()) SC.region = {a:0, b:0, on:false};
+  if (wasFull) SC.view = null;
   tracks.forEach(t => refreshTrack(t, true));
   buildGrid(); save(); renderScenes();
   if (playing) reanchor(pos);
@@ -2137,7 +2214,7 @@ function initControls(){
   $('#themeBtn').addEventListener('click', e => openMenu(e.currentTarget, [{head: 'Theme'},
     ...['light', 'dark', 'system'].map(k => ({label: `${S.theme === k ? '✓' : '\u2003'}  ${THEME_ICON[k]}  ${k[0].toUpperCase() + k.slice(1)}`, act: () => { S.theme = k; save(); applyTheme(); }}))]));
   $('#bpm').addEventListener('change', e => setBpm(+e.target.value));
-  bpb.addEventListener('change', e => { S.bpb = +e.target.value; S.cueBeat = 0; timing(); buildGrid(); save(); });
+  bpb.addEventListener('change', e => { S.bpb = +e.target.value; S.cueBeat = 0; scenes.forEach(x => x.view = null); timing(); buildGrid(); save(); });
   $('#bars').addEventListener('change', e => setBars(+e.target.value));
   $('#perRow').addEventListener('change', e => { S.perRow = +e.target.value; buildGrid(); save(); });
   $('#metroBtn').addEventListener('click', () => { S.metro = !S.metro; $('#metroBtn').classList.toggle('on', S.metro); save(); });
@@ -2154,8 +2231,6 @@ function initControls(){
   $('#perfIn').addEventListener('click', togglePerfInput);
   $('#micBtn').addEventListener('click', () => enableMic());
   $('#tap').addEventListener('click', tap);
-  $('#loopbar').addEventListener('click', e => seekFrac(e.offsetX / e.currentTarget.clientWidth, e.shiftKey));
-  $('#secStart').addEventListener('click', regionStartHere);
   $('#syncBtn').addEventListener('click', openCal);
   $('#syncBtn2').addEventListener('click', openCal);
   $('#calGo').addEventListener('click', runCal);
@@ -2166,9 +2241,6 @@ function initControls(){
     e.currentTarget.style.display = 'none';
     toast(`Moved recorded tracks ${calDelta > 0 ? 'earlier' : 'later'} by ${Math.abs(calDelta)} ms · ${isMac ? '⌘' : 'Ctrl'}+Z undoes per track`);
   });
-  $('#secEnd').addEventListener('click', regionEndHere);
-  $('#secBtn').addEventListener('click', toggleRegion);
-  $('#secClear').addEventListener('click', clearRegion);
   $('#latMs').addEventListener('input', e => { S.latMs = +e.target.value; updateLatUI(); save(); });
   $('#chSel').addEventListener('change', e => { S.chMode = +e.target.value; if (mic && mic.node.port) mic.node.port.postMessage({mode: S.chMode}); save(); });
   $('#monBtn').addEventListener('click', () => { S.monitor = !S.monitor; $('#monBtn').classList.toggle('on', S.monitor); if (mic) mic.monitor.gain.value = S.monitor ? 1 : 0; save(); });
@@ -2237,9 +2309,9 @@ function initControls(){
       case 'Home': e.preventDefault(); goStart(); return;
       case 'ArrowUp': e.preventDefault(); setBpm(S.bpm + (e.shiftKey ? 5 : 1)); return;
       case 'ArrowDown': e.preventDefault(); setBpm(S.bpm - (e.shiftKey ? 5 : 1)); return;
-      case 'BracketLeft': e.preventDefault(); regionStartHere(); return;
-      case 'BracketRight': e.preventDefault(); regionEndHere(); return;
-      case 'KeyL': if (e.shiftKey) clearRegion(); else toggleRegion(); return;
+      case 'Minus': case 'NumpadSubtract': e.preventDefault(); zoomStep(2); return;
+      case 'Equal': case 'NumpadAdd': e.preventDefault(); zoomStep(0.5); return;
+      case 'KeyF': setView(0, totalBeats()); return;
       case 'KeyR': togglePerf(); return;
       case 'Comma': pickScene(mod((queued ? queued.sc : sceneIdx) - 1, scenes.length)); return;
       case 'Period': pickScene(mod((queued ? queued.sc : sceneIdx) + 1, scenes.length)); return;
@@ -2255,7 +2327,14 @@ function initControls(){
       case 'Escape': if (sel) { select(null); tracks.forEach(t => t.dirty = true); } if (ctx) { captures.filter(c => ctx.currentTime < c.recStart).forEach(c => captures.splice(captures.indexOf(c), 1)); updateLock(); } return;
     }
   });
-  window.addEventListener('resize', sizeCanvases);
+  // wheel anywhere in the lanes' column of the track list (gaps between tracks included) zooms / pans instead of scrolling the page
+  $('#trackList').addEventListener('wheel', e => {
+    const lane = $('#trackList .wave'); if (!lane) return;
+    const r = lane.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right) return;
+    wheelView(e, lane, vbeat(e.clientX - r.left, r.width));
+  }, {passive: false});
+  window.addEventListener('resize', () => { sizeCanvases(); buildTicks(); });
   if (window.ResizeObserver) new ResizeObserver(sizeCanvases).observe($('#trackList'));
 }
 
@@ -2492,7 +2571,7 @@ function exportMix(){
   const g = pk > 0.99 ? 0.99 / pk : 1;
   const pcm = new Int16Array(n * 2);
   for (let i = 0; i < n; i++) { pcm[2 * i] = i16(L2[i] * g); pcm[2 * i + 1] = i16(R2[i] * g); }
-  saveBlob(new Blob([wavHeader(n, 2), pcm], {type: 'audio/wav'}), `jam-${S.bpm}bpm-${W.on ? `bars${W.a + 1}-${W.b}` : SC.bars + 'bars'}-x${passes}.wav`);
+  saveBlob(new Blob([wavHeader(n, 2), pcm], {type: 'audio/wav'}), `jam-${S.bpm}bpm-${SC.bars}bars-x${passes}.wav`);
 }
 async function saveBlob(blob, name){
   try {
@@ -2518,7 +2597,7 @@ function wavHeader(n, ch = 1){
 applyTheme();
 for (let i = 0; i < clamp(S.nTracks || 6, 1, MAX_TRACKS); i++) addTrack(S.trackMeta[i]);
 initControls();
-initRuler();
+initTimeline();
 buildGrid();
 updateLock();
 updateLatUI();
