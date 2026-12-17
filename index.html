@@ -14,7 +14,7 @@
 <title>Jam Looper</title>
 <script>
 // apply theme before first paint
-(function(){var t='system';try{t=(JSON.parse(localStorage.getItem('jamlooper.v1')||'{}').theme)||'system'}catch(e){}
+(function(){var t='system';try{t=(JSON.parse(localStorage.getItem('jamlooper.v2')||'{}').theme)||'system'}catch(e){}
 var d=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;document.documentElement.dataset.theme=d;})();
 </script>
 <style>
@@ -59,6 +59,9 @@ h1 span{color:var(--accent)}
 .prow.cur .pn::after{content:'  · open';color:var(--accent);font-weight:400;font-size:12px}
 .hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center}
 .iconbtn{padding:6px 9px;min-width:36px}
+.appsbtn{display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.appsbtn:hover{color:var(--text)}
+.appsbtn svg{display:block;margin:2px 0}
 #menu{position:fixed;z-index:60;display:none;min-width:190px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 12px 30px var(--shadow)}
 #menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px;border-radius:6px;font-size:13px;white-space:nowrap}
 #menu button:hover:not(:disabled){background:var(--panel2)}
@@ -293,6 +296,7 @@ kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line2);
   <div class="sticky">
     <header>
       <h1>JAM<span>LOOPER</span></h1>
+      <button id="appsBtn" class="iconbtn appsbtn" title="Apps"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></button>
       <div class="proj">
         <input id="projName" type="text" maxlength="60" spellcheck="false" title="Project name (click to rename)">
         <button id="projBtn" title="Open, create or duplicate projects"><span class="t">Projects </span>▾</button>
@@ -489,6 +493,12 @@ const $ = s => document.querySelector(s);
 const mod = (a, n) => ((a % n) + n) % n;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+/* ---------------- apps ---------------- */
+const APP_ID = 'jam-looper';
+const APPS = [{id: 'jam-looper', name: 'Jam Looper'}, {id: 'metro-check', name: 'Metro Check'}];
+const appUrl = id => '../' + id + '/' + (location.protocol === 'file:' ? 'index.html' : '');
+const appsMenu = () => [{head: 'Apps'}, ...APPS.map(a => ({label: `${a.id === APP_ID ? '✓' : ' '}  ${a.name}`, act: () => { if (a.id !== APP_ID) location.href = appUrl(a.id); }}))];
 
 /* ---------------- settings ---------------- */
 const DEF = {bpm:90,bpb:4,perRow:4,metro:true,metroVol:0.7,countIn:true,recStart:'loop',latMs:0,monitor:false,chMode:0,
@@ -1366,7 +1376,7 @@ function openMenu(anchor, items){
 }
 function closeMenu(){ $('#menu').style.display = 'none'; }
 function menuOpen(){ return $('#menu').style.display === 'block'; }
-document.addEventListener('pointerdown', e => { if (menuOpen() && !$('#menu').contains(e.target) && e.target !== $('#menu')._anchor) closeMenu(); }, true);
+document.addEventListener('pointerdown', e => { const a = $('#menu')._anchor; if (menuOpen() && !$('#menu').contains(e.target) && !(a && a.contains(e.target))) closeMenu(); }, true);
 window.addEventListener('scroll', () => { if (menuOpen()) closeMenu(); }, true);
 
 /* ---------------- history ---------------- */
@@ -2211,6 +2221,7 @@ function initControls(){
   $('#projImport').addEventListener('click', () => $('#zipIn').click());
   $('#zipIn').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importProject(f); });
 
+  $('#appsBtn').addEventListener('click', e => openMenu(e.currentTarget, appsMenu()));
   $('#themeBtn').addEventListener('click', e => openMenu(e.currentTarget, [{head: 'Theme'},
     ...['light', 'dark', 'system'].map(k => ({label: `${S.theme === k ? '✓' : '\u2003'}  ${THEME_ICON[k]}  ${k[0].toUpperCase() + k.slice(1)}`, act: () => { S.theme = k; save(); applyTheme(); }}))]));
   $('#bpm').addEventListener('change', e => setBpm(+e.target.value));
