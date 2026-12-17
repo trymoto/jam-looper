@@ -13,29 +13,107 @@
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <title>Jam Looper</title>
 <script>
-// apply theme before first paint
-(function(){var t='system';try{t=(JSON.parse(localStorage.getItem('jamlooper.v2')||'{}').theme)||'system'}catch(e){}
-var d=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;document.documentElement.dataset.theme=d;})();
+// Themes, shared by every app in this pack (keep this block identical in each app).
+// Runs before first paint. The choice is stored under 'jamapps.theme', so apps on the same site share it.
+(function(){
+  // per theme: page bg, panel, raised (inputs, lanes), line, line2, text, dim text,
+  // accent, warn (yellow-ish), rec (red), play (green), arm (orange), solo (cyan/blue), loop (blue)
+  const K = ['bg','panel','panel2','line','line2','text','dim','accent','warn','rec','play','arm','solo','loop'];
+  // fx: 'crt' adds a phosphor glow, scanlines and a monospace font (styles below)
+  const def = (name, group, mode, cols, x, fx) => ({name, group, mode, c: Object.fromEntries(cols.split(' ').map((v, i) => [K[i], '#' + v])), x, fx});
+  const GD = 'ebdbb2 a89984 fabd2f fabd2f fb4934 b8bb26 fe8019 83a598 5cb8ff';
+  const GL = '3c3836 7c6f64 b57614 b57614 9d0006 79740e af3a03 076678 0060c0';
+  const T = {
+    'gruvbox-dark-hard':    def('Dark hard', 'Gruvbox', 'dark', '1d2021 282828 3c3836 504945 665c54 ' + GD,
+      {'on-bg':'#3f3720','play-bg':'#34361d','cur-bg':'#35311f','rec-bg':'#402421','mute-bg':'#402421','solo-bg':'#2d3633','blink':'#43311c','sep':'#32302f','wave-off':'#7c6f64'}),
+    'gruvbox-dark':         def('Dark medium', 'Gruvbox', 'dark', '282828 32302f 3c3836 504945 665c54 ' + GD),
+    'gruvbox-dark-soft':    def('Dark soft', 'Gruvbox', 'dark', '32302f 3c3836 504945 665c54 7c6f64 ' + GD),
+    'gruvbox-light-hard':   def('Light hard', 'Gruvbox', 'light', 'fbf1c7 f9f5d7 f2e5bc d5c4a1 bdae93 ' + GL),
+    'gruvbox-light':        def('Light medium', 'Gruvbox', 'light', 'f2e5bc fbf1c7 ebdbb2 d5c4a1 bdae93 ' + GL,
+      {'on-bg':'#f6e2a6','play-bg':'#e8e6b4','cur-bg':'#f8e7b3','rec-bg':'#f4d5c3','mute-bg':'#f4d5c3','solo-bg':'#d8e2d3','blink':'#f3d2a2','sep':'#ebdbb2','wave':'#98971a','wave-off':'#bdae93'}),
+    'gruvbox-light-soft':   def('Light soft', 'Gruvbox', 'light', 'ebdbb2 f2e5bc e2d3ae d5c4a1 bdae93 ' + GL),
+    'catppuccin-mocha':     def('Catppuccin Mocha', 'More', 'dark', '181825 1e1e2e 313244 45475a 585b70 cdd6f4 a6adc8 cba6f7 f9e2af f38ba8 a6e3a1 fab387 94e2d5 89b4fa'),
+    'catppuccin-latte':     def('Catppuccin Latte', 'More', 'light', 'e6e9ef eff1f5 dce0e8 ccd0da bcc0cc 4c4f69 6c6f85 8839ef b8730f d20f39 40a02b fe640b 179299 1e66f5'),
+    'dracula':              def('Dracula', 'More', 'dark', '21222c 282a36 343746 44475a 565970 f8f8f2 a0a8cd bd93f9 f1fa8c ff5555 50fa7b ffb86c 8be9fd ff79c6'),
+    'everforest':           def('Everforest', 'More', 'dark', '232a2e 2d353b 343f44 475258 56635f d3c6aa 9da9a0 dbbc7f dbbc7f e67e80 a7c080 e69875 7fbbb3 d699b6'),
+    'nord':                 def('Nord', 'More', 'dark', '2e3440 3b4252 434c5e 4c566a 5e6a80 eceff4 a3adbf 88c0d0 ebcb8b e0838c a3be8c d08770 8fbcbb 81a1c1'),
+    'one-dark':             def('One Dark', 'More', 'dark', '21252b 282c34 2f343e 3e4451 4b5263 c8ccd4 8b919c 61afef e5c07b e06c75 98c379 d19a66 56b6c2 c678dd'),
+    'rose-pine':            def('Rosé Pine', 'More', 'dark', '191724 1f1d2e 26233a 403d52 524f67 e0def4 908caa ebbcba f6c177 eb6f92 9ccfd8 f6c177 c4a7e7 3e8fb0'),
+    'solarized-dark':       def('Solarized Dark', 'More', 'dark', '00212b 002b36 073642 124a57 586e75 a3b1b1 7b8f95 b58900 b58900 dc322f 859900 cb4b16 2aa198 268bd2'),
+    'solarized-light':      def('Solarized Light', 'More', 'light', 'eee8d5 fdf6e3 e6dfc8 d9d2bc 93a1a1 586e75 7b8b8f b58900 b58900 dc322f 859900 cb4b16 2aa198 268bd2'),
+    'tokyo-night':          def('Tokyo Night', 'More', 'dark', '16161e 1a1b26 292e42 3b4261 545c7e c0caf5 7f88b0 7aa2f7 e0af68 f7768e 9ece6a ff9e64 7dcfff bb9af7'),
+    // monochrome phosphor screens; warn and rec drift in hue just enough to tell grades apart
+    'crt-green':            def('Green phosphor', 'Retro', 'dark', '030a05 071209 0c1d10 15331c 1f4d2a 3dff7a 23a24c 8affb0 d6ff5c ff9147 3dff7a b0ff3d 3dffd2 7affd9',
+      null, 'crt'),
+    'crt-amber':            def('Amber phosphor', 'Retro', 'dark', '0a0600 120b01 1d1303 362408 4f360c ffb000 b07a0a ffd060 fff07a ff5c2e ffb000 ff8a1a ffe0a0 ffc94d',
+      null, 'crt'),
+  };
+  // CRT look: glow on text and drawings, faint scanlines and a vignette over the page
+  const st = document.createElement('style');
+  st.textContent = `
+html[data-fx=crt],html[data-fx=crt] body,html[data-fx=crt] input,html[data-fx=crt] select,html[data-fx=crt] kbd{font-family:"Cascadia Mono",Consolas,ui-monospace,Menlo,"DejaVu Sans Mono",monospace}
+html[data-fx=crt] body{text-shadow:0 0 1px var(--glow),0 0 6px var(--glow)}
+html[data-fx=crt] canvas{filter:drop-shadow(0 0 2px var(--glow))}
+html[data-fx=crt] body::before{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.22) 2px 3px),radial-gradient(ellipse at center,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)}
+@media print{html[data-fx=crt] body::before{display:none}}`;
+  document.head.appendChild(st);
+  const SYS = {dark: 'gruvbox-dark-hard', light: 'gruvbox-light'};
+  const KEY = 'jamapps.theme';
+  const hx = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+  const mix = (a, b, t) => { const x = hx(a), y = hx(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const rgba = (a, al) => `rgba(${hx(a).join(',')},${al})`;
+  function vars(t){
+    const c = t.c, L = t.mode === 'light', v = Object.assign({}, c);
+    Object.assign(v, {
+      'on-fill': c.panel, 'on-bg': mix(c.panel, c.accent, L ? .16 : .12), 'play-bg': mix(c.panel, c.play, L ? .16 : .1),
+      'cur-bg': mix(c.panel, c.accent, L ? .12 : .07), 'rec-bg': mix(c.panel, c.rec, L ? .16 : .12), 'mute-bg': mix(c.panel, c.rec, L ? .16 : .12),
+      'solo-bg': mix(c.panel, c.solo, L ? .14 : .1), 'blink': mix(c.panel, c.arm, L ? .24 : .14),
+      'pip': c.line, 'tick': c.line2, 'sep': mix(c.panel, c.line, .25), 'toast': L ? c.panel : c.panel2, 'shadow': L ? rgba(c.text, .22) : '#000',
+      'c-alt': rgba(c.text, L ? .035 : .03), 'c-beat': rgba(c.text, L ? .1 : .07), 'c-bar': rgba(c.text, L ? .22 : .17),
+      'c-label': rgba(c.text, L ? .5 : .4), 'c-empty': rgba(c.text, L ? .35 : .22), 'c-out': rgba(c.bg, L ? .72 : .62),
+      'wave': c.play, 'wave-off': mix(c.line2, c.dim, .35), 'sec': rgba(c.solo, L ? .12 : .18), 'loop-bg': rgba(c.loop, L ? .28 : .42), 'band': rgba(c.play, L ? .11 : .09),
+      'glow': rgba(c.text, .45),
+    });
+    return Object.assign(v, t.x || {});
+  }
+  const sysLight = () => matchMedia('(prefers-color-scheme: light)').matches;
+  const resolve = p => T[p] ? p : SYS[sysLight() ? 'light' : 'dark'];
+  function pref(){
+    try {
+      const p = localStorage.getItem(KEY);
+      if (p && (p === 'system' || T[p])) return p;
+      // older versions kept light / dark / system inside each app's own settings
+      for (const k of ['jamlooper.v2', 'metrocheck.v1']) {
+        const o = JSON.parse(localStorage.getItem(k) || '{}').theme;
+        if (o === 'light' || o === 'dark') return SYS[o];
+      }
+    } catch (e) {}
+    return 'system';
+  }
+  function setPref(p){ try { localStorage.setItem(KEY, p); } catch (e) {} }
+  function apply(p){
+    const id = resolve(p), t = T[id], v = vars(t), de = document.documentElement;
+    for (const k in v) de.style.setProperty('--' + k, v[k]);
+    de.dataset.theme = t.mode;
+    if (t.fx) de.dataset.fx = t.fx; else delete de.dataset.fx;
+    document.querySelectorAll('meta[name=theme-color]').forEach(m => m.setAttribute('content', v.bg));
+    return id;
+  }
+  // items for the theme menu: hovering previews, picking saves
+  function menu(preview, pick){
+    const cur = pref(), sw = id => { const c = T[id].c; return [c.bg, c.accent, c.play, c.rec]; };
+    const it = (id, label) => ({label: `${cur === id ? '✓' : ' '}  ${label}`, sw: sw(resolve(id)), preview: () => preview(id), act: () => pick(id)});
+    const out = [{head: 'Theme'}, it('system', 'System (Gruvbox dark / light)')];
+    let g = null;
+    for (const id in T) { if (T[id].group !== g) { g = T[id].group; out.push({head: g === 'More' ? 'More themes' : g === 'Retro' ? 'Retro CRT' : g}); } out.push(it(id, T[id].name)); }
+    return out;
+  }
+  window.JT = {T, KEY, vars, resolve, pref, setPref, apply, menu, name: p => p === 'system' ? 'System' : (T[p].group === 'Gruvbox' ? 'Gruvbox ' : '') + T[p].name};
+  apply(pref());
+})();
 </script>
 <style>
-:root,[data-theme=dark]{
-  /* Gruvbox dark (hard) */
-  --bg:#1d2021;--panel:#282828;--panel2:#3c3836;--line:#504945;--line2:#665c54;--text:#ebdbb2;--dim:#a89984;
-  --accent:#fabd2f;--rec:#fb4934;--play:#b8bb26;--arm:#fe8019;--solo:#83a598;--on-fill:#282828;
-  --on-bg:#3f3720;--play-bg:#34361d;--cur-bg:#35311f;--rec-bg:#402421;--mute-bg:#402421;--solo-bg:#2d3633;--blink:#43311c;
-  --pip:#504945;--tick:#665c54;--sep:#32302f;--toast:#3c3836;--shadow:#000;
-  --c-alt:rgba(235,219,178,.03);--c-beat:rgba(235,219,178,.07);--c-bar:rgba(235,219,178,.17);--c-label:rgba(235,219,178,.4);
-  --c-empty:rgba(235,219,178,.22);--c-out:rgba(29,32,33,.62);--wave:#b8bb26;--wave-off:#7c6f64;--sec:rgba(131,165,152,.18);--loop:#5cb8ff;--loop-bg:rgba(92,184,255,.42);
-}
-[data-theme=light]{
-  /* Gruvbox light */
-  --bg:#f2e5bc;--panel:#fbf1c7;--panel2:#ebdbb2;--line:#d5c4a1;--line2:#bdae93;--text:#3c3836;--dim:#7c6f64;
-  --accent:#b57614;--rec:#9d0006;--play:#79740e;--arm:#af3a03;--solo:#076678;--on-fill:#fbf1c7;
-  --on-bg:#f6e2a6;--play-bg:#e8e6b4;--cur-bg:#f8e7b3;--rec-bg:#f4d5c3;--mute-bg:#f4d5c3;--solo-bg:#d8e2d3;--blink:#f3d2a2;
-  --pip:#d5c4a1;--tick:#bdae93;--sep:#ebdbb2;--toast:#fbf1c7;--shadow:rgba(60,56,54,.22);
-  --c-alt:rgba(60,56,54,.035);--c-beat:rgba(60,56,54,.1);--c-bar:rgba(60,56,54,.22);--c-label:rgba(60,56,54,.5);
-  --c-empty:rgba(60,56,54,.35);--c-out:rgba(242,229,188,.72);--wave:#98971a;--wave-off:#bdae93;--sec:rgba(7,102,120,.12);--loop:#0060c0;--loop-bg:rgba(0,96,192,.28);
-}
 *{box-sizing:border-box}
 body{user-select:none;-webkit-user-select:none;cursor:default;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{touch-action:manipulation}
@@ -62,11 +140,13 @@ h1 span{color:var(--accent)}
 .appsbtn{display:flex;align-items:center;justify-content:center;color:var(--dim)}
 .appsbtn:hover{color:var(--text)}
 .appsbtn svg{display:block;margin:2px 0}
-#menu{position:fixed;z-index:60;display:none;min-width:190px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 12px 30px var(--shadow)}
+#menu{position:fixed;z-index:60;display:none;min-width:190px;max-height:calc(100vh - 16px);overflow-y:auto;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 12px 30px var(--shadow)}
 #menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px;border-radius:6px;font-size:13px;white-space:nowrap}
 #menu button:hover:not(:disabled){background:var(--panel2)}
 #menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
 #menu .mh{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;padding:6px 10px 2px}
+#menu .sw{display:inline-flex;gap:3px;align-items:center;padding:3px 5px;border-radius:5px;margin-right:9px;vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
+#menu .sw i{width:7px;height:7px;border-radius:50%}
 .scenes{margin-left:auto;display:flex;gap:6px;align-items:stretch}
 .scene{position:relative;min-width:88px;padding:8px 10px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;overflow:hidden;text-align:left}
 .scene .sn{font-weight:700;font-size:13px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -502,7 +582,7 @@ const appsMenu = () => [{head: 'Apps'}, ...APPS.map(a => ({label: `${a.id === AP
 
 /* ---------------- settings ---------------- */
 const DEF = {bpm:90,bpb:4,perRow:4,metro:true,metroVol:0.7,countIn:true,recStart:'loop',latMs:0,monitor:false,chMode:0,
-  deviceId:'',passes:1,nTracks:6,trackMeta:[],chordsOpen:true,cueBeat:0,sr:0,theme:'system',perfInput:true,scenes:null,sceneIdx:0};
+  deviceId:'',passes:1,nTracks:6,trackMeta:[],chordsOpen:true,cueBeat:0,sr:0,perfInput:true,scenes:null,sceneIdx:0};
 const LS_KEY = 'jamlooper.v2';
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
@@ -524,16 +604,20 @@ function save(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 250); }
 /* ---------------- theme ---------------- */
 const mql = matchMedia('(prefers-color-scheme: light)');
 let C = {};
-const THEME_ICON = {light: '☀', dark: '☾', system: '🖥'};
-function applyTheme(){
-  const d = S.theme === 'system' ? (mql.matches ? 'light' : 'dark') : S.theme;
-  document.documentElement.dataset.theme = d;
-  const tb = document.querySelector('#themeBtn'); if (tb) { tb.textContent = THEME_ICON[S.theme]; tb.title = 'Theme: ' + S.theme; }
+// The theme table lives in the <head> script (window.JT). With no argument this applies the saved
+// choice; with one it previews that theme without saving it.
+function applyTheme(p = JT.pref()){
+  const id = JT.apply(p), saved = JT.pref();
+  const tb = document.querySelector('#themeBtn'); if (tb) { tb.textContent = saved === 'system' ? '🖥' : JT.T[JT.resolve(saved)].mode === 'light' ? '☀' : '☾'; tb.title = 'Theme: ' + JT.name(saved); }
   const cs = getComputedStyle(document.documentElement);
   ['c-alt','c-beat','c-bar','c-label','c-empty','c-out','wave','wave-off','accent','rec','arm','solo','sec','loop','loop-bg'].forEach(k => C[k] = cs.getPropertyValue('--' + k).trim());
   tracks.forEach(t => t.dirty = true);
+  return id;
 }
-mql.addEventListener ? mql.addEventListener('change', () => { if (S.theme === 'system') applyTheme(); }) : mql.addListener(() => { if (S.theme === 'system') applyTheme(); });
+const themeMenu = anchor => openMenu(anchor, JT.menu(id => applyTheme(id), id => { JT.setPref(id); applyTheme(); }), () => applyTheme());
+mql.addEventListener ? mql.addEventListener('change', () => { if (JT.pref() === 'system') applyTheme(); }) : mql.addListener(() => { if (JT.pref() === 'system') applyTheme(); });
+// another open app of this pack changed the theme
+window.addEventListener('storage', e => { if (e.key === JT.KEY) applyTheme(); });
 
 /* ---------------- scenes (metadata) ---------------- */
 // scene = {name, bars, chords[], clips: [track] -> [clip], view{a,b} (zoom, in beats; not saved)}; SC is the active one.
@@ -1358,26 +1442,42 @@ function trackMenu(t){
 }
 
 /* ---------------- popup menu ---------------- */
-function openMenu(anchor, items){
+// items: '-' (divider), {head}, or {label, act, disabled, sw: [colours] swatch, preview: on hover}.
+// onClose runs whenever the menu closes, and when the pointer leaves it (to undo a preview).
+function openMenu(anchor, items, onClose){
   const m = $('#menu');
+  closeMenu();
   m.innerHTML = '';
   for (const it of items) {
     if (it === '-') { m.appendChild(document.createElement('hr')); continue; }
     if (it.head) { const h = document.createElement('div'); h.className = 'mh'; h.textContent = it.head; m.appendChild(h); continue; }
-    const b = document.createElement('button'); b.textContent = it.label; b.disabled = !!it.disabled;
+    const b = document.createElement('button'); b.disabled = !!it.disabled;
+    if (it.sw) {
+      const s = document.createElement('span'); s.className = 'sw'; s.style.background = it.sw[0];
+      for (const c of it.sw.slice(1)) { const i = document.createElement('i'); i.style.background = c; s.appendChild(i); }
+      b.appendChild(s);
+    }
+    b.appendChild(document.createTextNode(it.label));
+    if (it.preview) { b.addEventListener('pointerenter', it.preview); b.addEventListener('focus', it.preview); }
     b.addEventListener('click', () => { closeMenu(); it.act(); });
     m.appendChild(b);
   }
+  m._onClose = onClose || null;
+  m.onpointerleave = onClose || null;
   m.style.display = 'block';
   const r = anchor.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
   m.style.left = clamp(r.right - mw, 8, innerWidth - mw - 8) + 'px';
-  m.style.top = (r.bottom + 4 + mh > innerHeight - 8 ? Math.max(8, r.top - mh - 4) : r.bottom + 4) + 'px';
+  m.style.top = (r.bottom + 4 + mh > innerHeight - 8 && r.top - mh - 4 >= 8 ? r.top - mh - 4 : clamp(r.bottom + 4, 8, Math.max(8, innerHeight - mh - 8))) + 'px';
   m._anchor = anchor;
 }
-function closeMenu(){ $('#menu').style.display = 'none'; }
+function closeMenu(){
+  const m = $('#menu'); if (m.style.display !== 'block') return;
+  m.style.display = 'none';
+  const f = m._onClose; m._onClose = null; m.onpointerleave = null; if (f) f();
+}
 function menuOpen(){ return $('#menu').style.display === 'block'; }
 document.addEventListener('pointerdown', e => { const a = $('#menu')._anchor; if (menuOpen() && !$('#menu').contains(e.target) && !(a && a.contains(e.target))) closeMenu(); }, true);
-window.addEventListener('scroll', () => { if (menuOpen()) closeMenu(); }, true);
+window.addEventListener('scroll', e => { if (menuOpen() && !$('#menu').contains(e.target)) closeMenu(); }, true);
 
 /* ---------------- history ---------------- */
 const clipsOf = (t, sc = sceneIdx) => (scenes[sc] && scenes[sc].clips[t.idx]) || [];
@@ -2222,8 +2322,7 @@ function initControls(){
   $('#zipIn').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importProject(f); });
 
   $('#appsBtn').addEventListener('click', e => openMenu(e.currentTarget, appsMenu()));
-  $('#themeBtn').addEventListener('click', e => openMenu(e.currentTarget, [{head: 'Theme'},
-    ...['light', 'dark', 'system'].map(k => ({label: `${S.theme === k ? '✓' : '\u2003'}  ${THEME_ICON[k]}  ${k[0].toUpperCase() + k.slice(1)}`, act: () => { S.theme = k; save(); applyTheme(); }}))]));
+  $('#themeBtn').addEventListener('click', e => themeMenu(e.currentTarget));
   $('#bpm').addEventListener('change', e => setBpm(+e.target.value));
   bpb.addEventListener('change', e => { S.bpb = +e.target.value; S.cueBeat = 0; scenes.forEach(x => x.view = null); timing(); buildGrid(); save(); });
   $('#bars').addEventListener('change', e => setBars(+e.target.value));
